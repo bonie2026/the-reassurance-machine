@@ -31,6 +31,14 @@ flowchart LR
 
 The design moves from a paper-like black-and-white machine with restrained red ink to a darker conversation scene. Sound accompanies the spin; the user's action triggers the transition. The same female-presenting avatar carries all three modes. [Follow the illustrated development journey](process-journey.md).
 
+## Explore the archive
+
+| Document | What it records |
+| --- | --- |
+| [Academic Research](research/academic-research.md) | How the question developed, five studies from the original presentation, theoretical lenses and research limits |
+| [Process Journey](process-journey.md) | Ten decisions from early research to the final critical encounter |
+| [Website Prototype Evolution](development/website-evolution.md) | Eight original interface screenshots with a version-specific technical comparison |
+
 ## Research and artistic context
 
 Attachment theory provides a vocabulary for expectations of closeness; **perceived partner responsiveness** describes the sense that another party understands and responds to us. We translate those ideas into contrasting scripted behaviours, without claiming that a chatbot has an attachment style. The variable reel outcome makes uncertainty visible, while the prompt and bounded message context expose how a platform can construct continuity. Foucault's account of power is a critical lens on who defines the rules, rather than evidence of audience effects. See [research framing](research/research-question.md) and [references](research/references.md).
@@ -69,6 +77,6 @@ The working source currently resides in the local project archive, **not yet in 
 
 The piece stages an encounter whose unpredictability is designed. It cannot show whether actual visitors become dependent or return in real life. Persona scripts, the match probability and the amount of context passed to the model are choices made by the authors and the services they use. Future work would test this encounter with consent, document data handling, and consider a physical control and explicit interruption of conversational context.
 
-**Read further:** [project statement](project-statement.md) · [process journey](process-journey.md) · [research references](research/references.md) · [system architecture](documentation/system-architecture.md) · [user manual](documentation/user-manual.md)
+**Read further:** [project statement](project-statement.md) · [academic research](research/academic-research.md) · [website evolution](development/website-evolution.md) · [research references](research/references.md) · [system architecture](documentation/system-architecture.md) · [user manual](documentation/user-manual.md)
 
 **Credits:** Group 8, Goldsmiths, University of London. Original cover graphic created for this repository. Third-party references and service assets require individual publication checks; this documentation does not claim ownership of them.
