@@ -54,7 +54,7 @@ Attachment theory provides a vocabulary for expectations of closeness; **perceiv
 ```mermaid
 flowchart TD
   A["Next.js / React: reels and conversation"] --> B["Next.js server route /api/partner"]
-  B --> C["Ollama default or configured cloud endpoint"]
+  B --> C["Groq cloud inference: openai/gpt-oss-20b"]
   C --> B
   B --> D["Kokoro local speech worker"]
   D --> E["16 kHz PCM to Simli avatar"]
@@ -63,7 +63,7 @@ flowchart TD
   E --> A
 ```
 
-The inspected build is `simli-partner-frontend-redesign`. The server route defaults to Ollama; a configured OpenAI-compatible cloud path defaults to Groq. The exact provider and model used during any demonstration require checking the running server's environment. Gemini Live code remains from a starter experiment but is not the final conversation component. Browser speech recognition shows interim words; Kokoro supplies generated speech and Simli receives audio for the face when configured. A text-only fallback exists. There is **no verified durable memory across visits**, physical button integration or controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
+The inspected local configuration of `simli-partner-frontend-redesign` selects the Groq cloud endpoint and `openai/gpt-oss-20b` for conversational text. Ollama remains as an unused alternative branch in source; the current configuration does not use a local conversation model. This is a configuration check, not a captured network trace from every demonstration. Gemini Live code remains from a starter experiment but is not the final conversation component. Browser speech recognition shows interim words; Kokoro supplies generated speech and Simli receives audio for the face when configured. A text-only fallback exists. There is **no verified durable memory across visits**, physical button integration or controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
 
 ## Development at a glance
 
@@ -71,7 +71,7 @@ Research into AI companionship and responsiveness → physical button and sensor
 
 ## Run the inspected website
 
-The working source currently resides in the local project archive, **not yet in this public repository**. From `simli-partner-frontend-redesign`, install dependencies with `npm ci`, configure the server-side environment locally, and run its declared development script with `npm run dev` (the project has been viewed at `http://localhost:3003`). The full voice/avatar route additionally needs the local voice worker and valid service configuration; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit the environment file or keys.
+The working source currently resides in the local project archive, **not yet in this public repository**. From `simli-partner-frontend-redesign`, install dependencies with `npm ci`, configure the server-side Groq and Simli settings locally, and run its declared development script with `npm run dev` (the project has been viewed at `http://localhost:3003`). The full voice/avatar route additionally needs the local voice worker and valid service configuration; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit the environment file or keys.
 
 ## Critical reflection
 
