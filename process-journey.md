@@ -1,6 +1,6 @@
 # Process journey — from question to encounter
 
-**The Reassurance Machine · Group 8 · Goldsmiths · November 2026**  
+**The Reassurance Machine · Group 8 · November 2026**  
 **Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
 This is a chronology of making and reconsidering, drawn from the Group 8 research presentation, the 24 November handoff report, dated screenshots and local source folders. A screenshot records an interface state; it does not confirm that every API was live. [Academic research](research/academic-research.md) develops the theory and five presentation studies. [Website prototype evolution](development/website-evolution.md) gives the eight full-size interface screenshots and source-checked comparison.
