@@ -71,7 +71,7 @@ Research into AI companionship and responsiveness → physical button and sensor
 
 ## Run the inspected website
 
-The working source currently resides in the local project archive, **not yet in this public repository**. From `simli-partner-frontend-redesign`, install dependencies with `npm ci`, configure the server-side Groq and Simli settings locally, and run its declared development script with `npm run dev` (the project has been viewed at `http://localhost:3003`). The full voice/avatar route additionally needs the local voice worker and valid service configuration; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit the environment file or keys.
+The prototype source is in [`source/`](source/), a Next.js app. From that folder, install dependencies with `npm ci`, copy `.env.example` to `.env.local` and fill in your own keys, then run `npm run dev` (the project has been viewed at `http://localhost:3003`). The conversation route reads `AI_PROVIDER`, `AI_BASE_URL`, `AI_MODEL` and `AI_API_KEY` (the inspected setup used Groq with `openai/gpt-oss-20b`); the avatar needs `SIMLI_API_KEY` and `SIMLI_KAI_FACE_ID`. The full voice/avatar route additionally needs the local voice worker in `source/voice-service`; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit `.env.local` or any keys.
 
 ## Critical reflection
 
