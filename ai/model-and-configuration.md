@@ -1,14 +1,14 @@
 # AI model and configuration
 
-The final inspected text route is `simli-partner-frontend-redesign/app/api/partner/route.ts`. Configuration is server-side; **source defaults do not establish the settings used for a particular demonstration**.
+The final inspected text route is `simli-partner-frontend-redesign/app/api/partner/route.ts`. On 30 November 2026, the local server configuration selected `AI_PROVIDER=cloud`, a Groq API endpoint and `AI_MODEL=openai/gpt-oss-20b`. No credentials are published here. This confirms the configured route, not a network trace of each demonstration. The source's fallback default is a separate fact.
 
 | Route | Selection and model |
 | --- | --- |
-| Local default | `AI_PROVIDER` absent or `ollama`; `lib/ollama.ts` calls `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/api/chat`) and defaults to the `nova-female` local model for Nova. A legacy `nova-male` branch remains in source. |
-| Cloud | When `AI_PROVIDER` selects the non-Ollama branch, `AI_BASE_URL` defaults to `https://api.groq.com/openai/v1`, with `AI_API_KEY` required and `AI_MODEL` defaulting to `openai/gpt-oss-20b`. The endpoint is OpenAI-compatible. |
+| Current local configuration | `AI_PROVIDER=cloud`; Groq endpoint; `AI_MODEL=openai/gpt-oss-20b`. This is the configured conversational inference path. |
+| Unused source branch | If `AI_PROVIDER` were absent or `ollama`, the code would call a local Ollama service. That fallback is retained in source but is **not the current configured path**. |
 | Gemini | A separate inherited Gemini Live component and token route exist, but the inspected final `Partner.tsx` uses `/api/partner`. |
 
-The team also discussed `llama-3.3-70b-versatile`; discussion does not confirm its use in a running session. An environment override may change the cloud model. Record actual runtime values without revealing credentials if documenting a specific installation.
+The team also discussed `llama-3.3-70b-versatile`, but it is not the model selected in the inspected local configuration. Kokoro's local speech model generates audio; it is not the conversational language model. A future installation may use different settings, so document its configuration separately without exposing credentials.
 
 `lib/personalities.ts` supplies secure, anxious and avoidant instructions for one Nova character. These are prompt-conditioned fictional styles, with selected trigger phrases, not learned attachment categories. The model receives up to 40 recent messages with a system prompt. The browser holds histories during the page lifetime; no persistent cross-visit memory is shown in the inspected source. This distinction matters because the artwork asks who controls apparent continuity.
 
