@@ -1,14 +1,21 @@
 # Website user manual
 
-This guide describes the inspected `simli-partner-frontend-redesign` prototype. Its source remains in the local project archive; the public repository currently contains documentation and images.
+This guide describes the final prototype, whose source is in [`source/`](../source/).
 
 ## Open the site
 
-From the local project directory, run `npm ci` and `npm run dev`. Its script serves `http://localhost:3003`. Keep the terminal running. The current local configuration uses Groq cloud inference with `openai/gpt-oss-20b`; the conversation requires working network access and a server-side API configuration. Never put credentials in the browser or a public issue.
+You need Node.js 20.9 or later.
+
+1. In `source/`, run `npm ci`, then `cd voice-service && npm ci && cd ..` for the local speech worker.
+2. Copy `.env.example` to `.env.local` and add your own `AI_API_KEY` and `SIMLI_API_KEY`. Keep `AI_PROVIDER=cloud`.
+3. Run `npm run dev` and open `http://127.0.0.1:3003`. Keep the terminal running.
+4. For the installation, plug the physical lever into the computer. It behaves like a keyboard and sends the Space key.
+
+The first spoken reply is slower because Kokoro downloads its speech model on first use. The current local configuration uses Groq cloud inference with `openai/gpt-oss-20b`; the conversation requires working network access and a server-side API configuration. Never put credentials in the browser or a public issue.
 
 ## Spin and enter
 
-Press **Space** while the entry page has focus, or click the illustrated lever. The reels show three suit symbols. In the inspected source, a match is deliberately selected on 80% of spins; a mixed result displays “MIXED / PRESS SPACE TO TRY AGAIN.” The winning suit selects a fictional Nova mode:
+Pull the physical lever, press **Space** while the entry page has focus, or click the illustrated lever. The physical lever simply sends Space, so all three do the same thing. The reels show three suit symbols. In the inspected source, a match is deliberately selected on 80% of spins; a mixed result displays “MIXED / PRESS SPACE TO TRY AGAIN.” The winning suit selects a fictional Nova mode:
 
 | Matching reels | Mode |
 | --- | --- |
@@ -28,6 +35,7 @@ The current path separates four functions: browser speech recognition; Groq clou
 
 - **Page does not load:** confirm `npm run dev` is running and the terminal shows port 3003.
 - **Space does not spin:** click outside text inputs, then try again; the entry page ignores Space while an input or button has focus.
+- **Physical lever does nothing:** check that it is plugged in and that the browser window is in front and focused. Test with the keyboard Space key first; if that works, the problem is the lever connection.
 - **Microphone does not hear you:** check browser support, permission and input device; typing remains available.
 - **No reply:** check the server log, network and server-side Groq configuration without revealing keys.
 - **No video or speech:** check Simli and Kokoro separately; a text response helps isolate the failure.
