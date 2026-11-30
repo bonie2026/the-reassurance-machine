@@ -1,4 +1,6 @@
-![The Reassurance Machine, a typographic cover with three matching reels](assets/cover.svg)
+![Final two-screen prototype: printed slot machine and Nova's video conversation](assets/final-two-screen.jpg)
+
+*Final prototype, shown side by side: the slot-machine entry and the Nova conversation.*
 
 # The Reassurance Machine
 
