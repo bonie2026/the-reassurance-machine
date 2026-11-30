@@ -27,7 +27,13 @@ This is a mapping of interface symbols to response prompts, not a test of the vi
 
 ## Converse with Nova
 
-Type into the message field and send with the arrow button or Enter. In a supported browser, grant microphone access, **hold Space to speak and release to send**, or click the microphone control to start and stop listening. The page shows interim recognized words so you can tell what it heard. The Pause reply and End conversation buttons are available in the active session.
+**Speak (the main mode).** Once Nova's face appears, **hold Space to speak and release Space to send**. While you hold it, the page shows the words it is recognising, so you can tell what it heard.
+
+**First use: allow the microphone.** The first time you speak, the browser asks for microphone permission; choose **Allow**. If the prompt was dismissed or blocked, click **Enable microphone**, or allow the microphone in the site settings next to the address bar, then reload.
+
+**Type instead.** Typing is hidden by default. Open the conversation panel with the **chat icon in the top-right corner**, write in the message field and send with the arrow button or Enter. The panel also shows the conversation history; close it to return to the face.
+
+The **Pause reply** and **End conversation** buttons below the subtitles are available throughout the session.
 
 The current path separates four functions: browser speech recognition; Groq cloud text inference; local Kokoro speech synthesis; and optional Simli lip-synced video/audio. Kokoro is a voice model, **not** a local conversational language model. If the avatar is unconfigured, a text interface can still be available.
 
@@ -36,7 +42,7 @@ The current path separates four functions: browser speech recognition; Groq clou
 - **Page does not load:** confirm `npm run dev` is running and the terminal shows port 3003.
 - **Space does not spin:** click outside text inputs, then try again; the entry page ignores Space while an input or button has focus.
 - **Physical lever does nothing:** check that it is plugged in and that the browser window is in front and focused. Test with the keyboard Space key first; if that works, the problem is the lever connection.
-- **Microphone does not hear you:** check browser support, permission and input device; typing remains available.
+- **Microphone does not hear you:** check that the browser has microphone permission (see "First use" above), that you are holding Space rather than tapping it, and that the right input device is selected. You can still type through the chat panel in the top-right corner.
 - **No reply:** check the server log, network and server-side Groq configuration without revealing keys.
 - **No video or speech:** check Simli and Kokoro separately; a text response helps isolate the failure.
 
