@@ -4,7 +4,7 @@
 
 # The Reassurance Machine
 
-**Group 8 · IS71156A Critical Practices in Creative Technology · Goldsmiths, University of London · 2026**
+**Group 8 · 2026**
 
 > **Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
@@ -90,4 +90,4 @@ The prototype cannot show whether actual visitors become dependent or return in 
 
 The Group 8 team conducted the research, selected and interpreted the sources, and developed the artwork's question, concept and creative direction. ChatGPT and Gemini assisted with technical work, including coding, debugging and exploring implementation options. ChatGPT also assisted in editing this repository's documentation. The team reviewed the decisions and published materials; using these tools to write code does not mean ChatGPT or Gemini was the conversation model in a given prototype. [Version-specific model evidence](development/website-evolution.md) is documented separately.
 
-We thank Goldsmiths, University of London, and the Critical Practices in Creative Technology module (IS71156A) for the context in which this group project was developed. Third-party reference imagery and avatar services remain the work of their respective creators; inclusion here does not assert ownership.
+Third-party avatar models and services remain the work of their respective creators; their appearance in screenshots does not assert ownership.
