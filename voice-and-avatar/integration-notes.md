@@ -1,6 +1,6 @@
 # Voice and avatar integration
 
-This page describes the inspected final `simli-partner-frontend-redesign` source and its local configuration on 30 November 2026. The conversational model is configured through **Groq** (`openai/gpt-oss-20b`); no local conversational language model is used in that configuration. Kokoro is a separate, locally run **speech synthesis** model.
+This page describes the final source in [`source/`](../source/) and its local configuration on 30 November 2026. The conversational model is configured through **Groq** (`openai/gpt-oss-20b`); no local conversational language model is used in that configuration. Kokoro is a separate, locally run **speech synthesis** model.
 
 ```mermaid
 flowchart LR
