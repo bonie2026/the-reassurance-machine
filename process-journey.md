@@ -9,6 +9,10 @@ This chronology is drawn from the dated local research archive, handoff report, 
 
 **Investigating:** AI companionship, simulated memory, self-disclosure and perceived responsiveness. **Attempt:** a literature and reference board alongside questions about icebreakers, everyday conversation and follow-up. **Result:** the initial focus on whether a companion remembers felt too narrow to explain why someone might return. **Decision:** examine the conditions under which continuity *appears* possible. This moves the research question from personality alone to the design of an encounter.
 
+![Research moodboard assembled from slot, zine, character and digital-human references](assets/research-board.jpg)
+
+*Group 8 research board. These are third-party visual references collected during development, not original interface screens; their source credits and reuse permissions should be established before using individual images outside this contextual board.*
+
 ## Stage 02 — Research question development
 
 The first formulation asked how simulated memory shapes return for reassurance. Discussion of trust, uncertainty and the fragile control of a relationship broadened it to the published question above. Attachment vocabulary offered three contrasting fictional scenarios, but there was no basis to classify participants or claim psychological effects. The three modes became properties of Nova's prompts.
@@ -17,16 +21,38 @@ The first formulation asked how simulated memory shapes return for reassurance. 
 
 A physical button, slot-machine action and sensor-driven encounter were considered. The slot made repeated attempts and uneven outcomes legible at a glance. A separate ESP32/Arduino trigger was discussed, but no hardware connection is present in the inspected final frontend. The working interface uses a clickable lever and space bar: a practical route to test the central interaction before building a physical enclosure.
 
-![Original 24 November slot-machine concept sketch with printed illustration and three reels](assets/early-slot-sketch.jpg)
-*Original local screenshot, 24 November: an early illustrated slot-machine concept, before the final two-scene interface.*
-
 ## Stage 04 — Local AI model experiments
 
 The team installed Ollama and investigated a Qwen-class 4B model to run inference locally. The website connection through an earlier local port proved unreliable during development; this is an integration difficulty, not evidence that local models cannot work. A hosted OpenAI-compatible path, often configured through Groq, provided another route. The final server preserves both: **Ollama is the source default; environment settings can select the cloud path**. The exact model in any live demonstration cannot be inferred from source defaults.
 
 ## Stage 05 — Early digital-human prototypes
 
-The local folders `digital-human/`, `realistic-redesign/`, `dream-redesign/`, `partner-redesign/` and `duix-partner/` document distinct experiments: a procedural Three.js robot, local realistic GLB faces, a more illustrated character, a two-panel partner UI and a separate hosted Duix session. Text chat, browser microphone input and avatar credibility were tested in different combinations. Each route made a human-like presence possible in a different way, but none yet linked that presence to the slot and three prompt modes. The Duix route had separate service requirements and was not carried into the final frontend.
+The eight numbered folders in the local `Interface /` archive provide a clearer visual sequence than the source folder names alone. Each is a design snapshot, not necessarily a separate release. The screenshots below show how the group moved from a basic text exchange toward a character with a face, voice and a staged entrance.
+
+| Interface | What the screenshot shows | What it taught us |
+| --- | --- | --- |
+| 01 · Chatbox | A plain text conversation. | Conversational content worked as a starting point, but did not make the system's control of the encounter visible. |
+| 02 · Robot | A friendly illustrated robot beside chat. | A character made the exchange more legible, yet its visual language suggested a generic assistant. |
+| 03 · Illustration | A stylised character and warm interface. | Persona and graphic identity could be designed together. |
+| 04 · 3D model | A rendered human figure in a conversational page. | A more human face changed the apparent intimacy, while local modelling and animation remained a separate production challenge. |
+| 05 · Video avatar | A human video face with input controls. | Video-based presence offered facial movement beyond a static 3D model. |
+| 06 · Conversation layout | A larger video/character view with a dialogue panel. | The interface could put the face at the centre while keeping typed and spoken interaction visible. |
+| 07 · Slot integration | Casino-inspired entry and dialogue experiments. | The arrival itself became an authored event: the visitor had to spin before speaking. |
+| 08 · Printed final | Black-and-white reels and one female-presenting Nova face. | One face with three prompt modes made the system's variable behaviour the focus. |
+
+### Eight interface snapshots
+
+| 01 · Text chat | 02 · Robot |
+| --- | --- |
+| ![Early plain chatbox interface](assets/interface-01-chatbox.jpg) | ![Robot companion interface](assets/interface-02-robot.jpg) |
+| 03 · Illustrated character | 04 · 3D character |
+| ![Illustrated character and chat interface](assets/interface-03-illustration.jpg) | ![Rendered 3D human character interface](assets/interface-04-3d-avatar.jpg) |
+| 05 · Video face | 06 · Expanded conversation |
+| ![Video-based digital-human experiment](assets/interface-05-video-avatar.jpg) | ![Video and conversation interface experiment](assets/interface-06-conversation.jpg) |
+| 07 · Casino entry | 08 · Final printed entry and Nova |
+| ![Red slot-machine iteration](assets/interface-07-slot.jpg) | ![Final print-style entry and Nova conversation](assets/final-two-screen.jpg) |
+
+The source folders supply technical detail behind those screens. `digital-human/` used a procedural Three.js robot; `realistic-redesign/` tested GLB models; `dream-redesign/` and `partner-redesign/` explored illustrated and conventional conversation layouts. Earlier voice experiments used the browser's `speechSynthesis` API and selectable system voices, including familiar macOS voice names where available. Those voices depended on the visitor's device and browser. `duix-partner/` explored a separately hosted, video-streamed digital human through its SDK; it did not inherit the final Groq/Ollama route. `simli-partner/` then supplied the streamed avatar route adapted into the final two-screen frontend. This sequence explains the move from text, through locally rendered figures and device speech, to an externally streamed face with a separate model and voice pipeline. It does not imply every provider was simultaneously active in the final build.
 
 ## Stage 06 — Character and persona development
 
@@ -39,6 +65,8 @@ A conventional light chat view gave way to a black-and-white, print-like slot ma
 ## Stage 08 — Voice and avatar integration
 
 The Simli/Gemini starter included a Gemini Live route. The final inspected `Partner.tsx` instead calls the server-backed `/api/partner` text route, uses browser speech recognition for input and local Kokoro for speech output. Speech is converted to PCM for Simli's lip-synced face when the service is configured; text-only fallback remains available. Holding space records and releasing sends, with interim recognized words visible. This addressed a concrete interface problem: without feedback, a visitor could not tell whether the microphone had heard them. A proposed Kate face cannot be confirmed from a named source asset or runtime capture.
+
+The final pipeline replaced device-dependent speech output with locally generated Kokoro audio fed to Simli for the avatar. This keeps text inference, speech synthesis and video presentation distinct. The exact face and model used in a demonstration still depend on service configuration.
 
 ## Stage 09 — Final prototype
 
