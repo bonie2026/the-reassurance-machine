@@ -9,11 +9,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 **Question.** Why might someone seek another response from an AI companion? The earliest work looked at icebreakers, disclosure, simulated memory and the feeling of being remembered. The 21-page `critical pre1.pdf` presentation asked about emotional reassurance, interrupted continuity and control over an AI companion relationship.
 
-**Attempt and outcome.** We gathered research on longitudinal chatbot use, changes to companion platforms and users' mixed feelings about artificial empathy. The image below records visual references, while the [academic archive](research/academic-research.md) identifies the five papers actually shown in the presentation. We learned that “remembering” alone could not account for trust, waiting or an unsettling response. That moved the project toward *the conditions of return*.
-
-![Group 8's research board of slot-machine, zine and digital-human references](assets/research-board.jpg)
-
-*Research board assembled from third-party references; the images are contextual research material, not original interface work. Individual source credits and reuse permissions remain to be established.*
+**Attempt and outcome.** We gathered research on longitudinal chatbot use, changes to companion platforms and users' mixed feelings about artificial empathy. The [academic archive](research/academic-research.md) identifies the five papers actually shown in the presentation. Visual inspiration for one interface version came from a Pinterest mood board; it is not reproduced here because its individual images cannot be credited. We learned that “remembering” alone could not account for trust, waiting or an unsettling response. That moved the project toward *the conditions of return*.
 
 ## 02 — Research question development: from memory to control
 
@@ -26,10 +22,6 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 **Question.** How could a visitor feel the difference between initiating an encounter and controlling its outcome? A physical button and screen, a slot-machine action, and a sensor-based alternative were considered in the 16–24 November concept records.
 
 **Attempt and constraint.** The slot gave another try a recognizable gesture and made chance visible. An ESP32 or Arduino button was discussed. The installation instead uses a physical lever plugged into the computer as a keyboard-style input that sends the Space key, so the web app needs no lever-specific code. The space bar and a clickable on-screen lever do the same thing in the web prototype. We retained the slot because it exposes the designed invitation to repeat; we do not claim that the artwork reproduces gambling behaviour.
-
-![Earlier printed slot-machine concept, before the final suit-symbol interface](assets/early-slot-sketch.jpg)
-
-*An early 24 November machine image from the local archive. Its numerals and imagery were later revised.*
 
 ## 04 — Local AI experiments: who runs the conversation?
 
