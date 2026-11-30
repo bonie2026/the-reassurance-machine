@@ -16,7 +16,7 @@ A central question is therefore not simply whether the AI reassures the particip
 
 ## Prototype elements
 
-- Slot-machine-inspired random entry.
+- Slot-machine-inspired random entry, started by a physical lever (connected as a keyboard input that sends Space), the space bar or an on-screen lever.
 - Playing-card suit symbols in the interface.
 - Three attachment-inspired persona modes: Secure, Anxious, and Avoidant.
 - Text conversation and voice interaction where enabled.
