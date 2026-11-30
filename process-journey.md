@@ -35,7 +35,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 **Question.** Could the character run locally without a hosted inference service? We installed Ollama and explored a Qwen-class 4B model. The project record describes difficulty connecting the earlier website to the local service around port 3002. That was an integration obstacle, not proof that local inference itself was impossible.
 
-**Change of direction.** We explored a hosted OpenAI-compatible endpoint, often described in team notes as Groq. The final server retains an Ollama default and a configurable cloud branch. Which one ran during a given demo depends on private environment settings, so the public documentation does not assert an unverified model. The choice of provider became another example of control over availability and continuity.
+**Change of direction.** We explored a hosted OpenAI-compatible endpoint, often described in team notes as Groq. The final source retains an Ollama fallback, but the inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`. The local conversation model was an earlier experiment, not part of this configured final route. A configuration check cannot establish a network trace for every presentation. The choice of provider became another example of control over availability and continuity.
 
 ## 05 — Digital humans and early websites: a body is not yet a relationship
 
@@ -71,7 +71,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 **Question.** Would hearing and seeing Nova intensify the sense of responsiveness? Early source tried browser `speechSynthesis` and device voices. The local 3D server also used macOS `say` to make WAV speech. Duix provided a distinct service-side session. A Simli/Gemini starter was then adapted; its inherited Gemini component remains in the tree, but the final inspected `Partner.tsx` calls `/api/partner` instead.
 
-**Iteration and result.** The final route separates browser speech recognition, text inference, local Kokoro speech and Simli lip-synced video when configured. Holding space and releasing sends a spoken message; interim recognized words help a visitor see whether anything was heard. A text fallback exists if Simli is unavailable. The exact model and face used in any exhibition session are runtime facts, not guaranteed by code defaults. Voice made the encounter more immediate, and exposed another dependency: the apparent presence relies on a chain of services that can fail or change.
+**Iteration and result.** The final route separates browser speech recognition, text inference, local Kokoro speech and Simli lip-synced video when configured. Holding space and releasing sends a spoken message; interim recognized words help a visitor see whether anything was heard. A text fallback exists if Simli is unavailable. The inspected local text-model setting is `openai/gpt-oss-20b` through Groq. The face used in any exhibition session and successful remote requests still require runtime evidence. Voice made the encounter more immediate, and exposed another dependency: the apparent presence relies on a chain of services that can fail or change.
 
 ## 09 — Final prototype: a designed uncertainty
 
