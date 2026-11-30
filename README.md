@@ -1,4 +1,4 @@
-![Final two-screen prototype: printed slot machine and Nova's video conversation](assets/final-two-screen.jpg)
+![Final two-screen prototype: printed slot machine and Nova's video conversation](assets/new%202.jpg)
 
 *Final prototype, shown side by side: the slot-machine entry and the Nova conversation.*
 
