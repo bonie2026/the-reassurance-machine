@@ -4,7 +4,7 @@
 
 # The Reassurance Machine
 
-**Group 8 · The Reassurance Machine · 2026**
+**Group 8 · IS71156A Critical Practices in Creative Technology · Goldsmiths, University of London · 2026**
 
 > **Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
@@ -22,7 +22,7 @@ The **80% match probability** is an authored per-spin setting in the inspected f
 
 ```mermaid
 flowchart LR
-  A["Space or click lever"] --> B["Three reels"]
+  A["Pull the lever or press Space"] --> B["Three reels"]
   B -->|matching suits| C["Secure, anxious or avoidant Nova"]
   B -->|mixed suits| A
   C --> D["Type or hold space to speak"]
@@ -38,6 +38,11 @@ The design moves from a paper-like black-and-white machine with restrained red i
 | [Academic Research](research/academic-research.md) | How the question developed, five studies from the original presentation, theoretical lenses and research limits |
 | [Process Journey](process-journey.md) | Ten decisions from early research to the final critical encounter |
 | [Website Prototype Evolution](development/website-evolution.md) | Eight original interface screenshots with a version-specific technical comparison |
+| [Project Statement](project-statement.md) | The artwork's argument on one page |
+| [Research References](research/references.md) | Full bibliography and how each source is used |
+| [System Architecture](documentation/system-architecture.md) | How the final source fits together |
+| [User Manual](documentation/user-manual.md) | How to set up, run and use the installation |
+| [Source code](source/) | The final Next.js prototype |
 
 ## Research and artistic context
 
@@ -53,7 +58,7 @@ Attachment theory provides a vocabulary for expectations of closeness; **perceiv
 
 ```mermaid
 flowchart TD
-  A["Next.js / React: reels and conversation"] --> B["Next.js server route /api/partner"]
+  L["Physical lever: sends Space"] --> A["Next.js / React: reels and conversation"] --> B["Next.js server route /api/partner"]
   B --> C["Groq cloud inference: openai/gpt-oss-20b"]
   C --> B
   B --> D["Kokoro local speech worker"]
@@ -63,24 +68,26 @@ flowchart TD
   E --> A
 ```
 
-The inspected local configuration of `simli-partner-frontend-redesign` selects the Groq cloud endpoint and `openai/gpt-oss-20b` for conversational text. Ollama remains as an unused alternative branch in source; the current configuration does not use a local conversation model. This is a configuration check, not a captured network trace from every demonstration. Gemini Live code remains from a starter experiment but is not the final conversation component. Browser speech recognition shows interim words; Kokoro supplies generated speech and Simli receives audio for the face when configured. A text-only fallback exists. There is **no verified durable memory across visits**, physical button integration or controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
+The final source is published in [`source/`](source/). Its configuration selects the Groq cloud endpoint and `openai/gpt-oss-20b` for conversational text ([what this check does and does not show](ai/model-and-configuration.md)); an Ollama branch and a Gemini Live starter remain in the code but are not used. Browser speech recognition shows interim words; Kokoro generates speech locally and Simli receives that audio to animate the face when configured. A text-only fallback exists. In the installation, a physical lever is connected to the computer as a keyboard-style input that sends the Space key, so the web app needs no lever-specific code. There is **no verified durable memory across visits** and no controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
 
 ## Development at a glance
 
-Research into AI companionship and responsiveness → physical button and sensor concepts → local Ollama experiment → chatbot, 3D and digital-human tests → one Nova with three prompt modes → printed slot-machine identity → browser voice, Kokoro and Simli integration. The [process journey](process-journey.md) records what changed and why, including unsuccessful integrations.
+Research into AI companionship and responsiveness → physical button and sensor concepts → local Ollama experiment → chatbot, 3D and digital-human tests → one Nova with three prompt modes → printed slot-machine identity → browser voice, Kokoro and Simli integration → a physical lever wired in as keyboard input. The [process journey](process-journey.md) records what changed and why, including unsuccessful integrations.
 
 ## Run the inspected website
 
-The prototype source is in [`source/`](source/), a Next.js app. From that folder, install dependencies with `npm ci`, copy `.env.example` to `.env.local` and fill in your own keys, then run `npm run dev` (the project has been viewed at `http://localhost:3003`). The conversation route reads `AI_PROVIDER`, `AI_BASE_URL`, `AI_MODEL` and `AI_API_KEY` (the inspected setup used Groq with `openai/gpt-oss-20b`); the avatar needs `SIMLI_API_KEY` and `SIMLI_KAI_FACE_ID`. The full voice/avatar route additionally needs the local voice worker in `source/voice-service`; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit `.env.local` or any keys.
+The prototype source is in [`source/`](source/), a Next.js app that requires Node.js 20.9 or later. From that folder, run `npm ci`, then `cd voice-service && npm ci && cd ..` for the local speech worker. Copy `.env.example` to `.env.local` and add your own `AI_API_KEY` and `SIMLI_API_KEY` (keep `AI_PROVIDER=cloud` for the Groq route). Run `npm run dev` and open `http://127.0.0.1:3003`. Kokoro downloads its speech model on the first spoken reply, so that reply is slower. Without Simli the site still works in text-only mode. For the installation, plug in the physical lever; it acts as a Space key. See the [source README](source/README.md) and [user manual](documentation/user-manual.md) for details. Never commit `.env.local` or any keys.
 
 ## Critical reflection
 
-The piece stages an encounter whose unpredictability is designed. It cannot show whether actual visitors become dependent or return in real life. Persona scripts, the match probability and the amount of context passed to the model are choices made by the authors and the services they use. Future work would test this encounter with consent, document data handling, and consider a physical control and explicit interruption of conversational context.
+The piece stages an encounter whose unpredictability is designed. Its argument is that the feeling of an ongoing relationship is authored: the odds, the persona scripts and the amount of context passed to the model are chosen by the authors and the services they use, not by the visitor. The visitor can pull the lever again or walk away, but cannot change those rules.
 
-**Read further:** [project statement](project-statement.md) · [academic research](research/academic-research.md) · [website evolution](development/website-evolution.md) · [research references](research/references.md) · [system architecture](documentation/system-architecture.md) · [user manual](documentation/user-manual.md)
+We also took a position inside the code. The shared Nova prompt tells the character to accept disagreement and departures, and not to demand exclusivity or use guilt to keep attention. The same tools that could be tuned to cultivate return can be written to refuse it, and that choice also belongs to whoever writes the prompt.
+
+The prototype cannot show whether actual visitors become dependent or return in real life. Future work would test the encounter with consent, document data handling, and stage an explicit interruption of conversational context.
 
 ## AI use and acknowledgements
 
 The Group 8 team conducted the research, selected and interpreted the sources, and developed the artwork's question, concept and creative direction. ChatGPT and Gemini assisted with technical work, including coding, debugging and exploring implementation options. ChatGPT also assisted in editing this repository's documentation. The team reviewed the decisions and published materials; using these tools to write code does not mean ChatGPT or Gemini was the conversation model in a given prototype. [Version-specific model evidence](development/website-evolution.md) is documented separately.
 
-We thank Goldsmiths, University of London, and the Critical Practice in Creative Technology course for the context in which this group project was developed. Third-party reference imagery and avatar services remain the work of their respective creators; inclusion here does not assert ownership.
+We thank Goldsmiths, University of London, and the Critical Practices in Creative Technology module (IS71156A) for the context in which this group project was developed. Third-party reference imagery and avatar services remain the work of their respective creators; inclusion here does not assert ownership.
