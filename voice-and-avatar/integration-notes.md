@@ -1,28 +1,26 @@
-# Voice and Avatar Integration Notes
+# Voice and avatar integration
 
-## Separate stages
+This page describes the inspected final `simli-partner-frontend-redesign` source and its local configuration on 30 November 2026. The conversational model is configured through **Groq** (`openai/gpt-oss-20b`); no local conversational language model is used in that configuration. Kokoro is a separate, locally run **speech synthesis** model.
 
-A voice-enabled companion may involve several distinct steps:
+```mermaid
+flowchart LR
+  A["Microphone"] --> B["Browser speech recognition"]
+  B --> C["Typed or transcribed text"]
+  C --> D["Next.js /api/partner"]
+  D --> E["Groq cloud text response"]
+  E --> F["Kokoro speech synthesis"]
+  F --> G["16 kHz PCM to Simli"]
+  G --> H["Avatar video and audio"]
+```
 
-1. Microphone capture in the browser.
-2. Speech-to-text transcription (if spoken input is converted into text).
-3. Sending the text and conversation context to the language model.
-4. Receiving the model's text response.
-5. Text-to-speech generation (if audio output is enabled).
-6. Avatar rendering and lip synchronisation (if an avatar service is enabled).
+| Layer | What the inspected code does | Dependency |
+| --- | --- | --- |
+| Voice input | `Partner.tsx` uses `SpeechRecognition` or `webkitSpeechRecognition` with interim results; holding space records and releasing sends. | Browser support and microphone permission. |
+| Conversation | `/api/partner` adds a persona prompt and recent history; the current local configuration chooses Groq cloud inference. | Network and valid server-side configuration. |
+| Speech output | A local Kokoro worker produces audio for the model's reply. | Local voice worker and its speech model. |
+| Video face | A Simli token route and client accept 16 kHz PCM and present synchronized avatar video/audio. | Simli configuration and service availability. |
+| Fallback | The interface can continue as text when avatar configuration is absent. | Text inference must still be available. |
 
-## Provider verification
+Earlier versions tried browser `speechSynthesis`, device voices and macOS `say`; the Duix experiment used its own service-side session. The inherited `SimliGemini.tsx` file is a separate Gemini Live experiment and is not the final `Partner.tsx` conversation path. These paths should not be combined into one provider claim. See the [eight-version comparison](../development/website-evolution.md) and [model configuration](../ai/model-and-configuration.md).
 
-The exact speech recognition, text-to-speech, and avatar providers must be confirmed from the current source code and environment configuration. Do not infer the provider from the user interface alone.
-
-For each provider, record:
-- Service name and product/API.
-- Which stage it handles.
-- Whether it receives raw audio, transcript text, generated text, or audio output.
-- Where its API key is stored.
-- Whether audio or text is retained by the service.
-- Any latency, rate, or usage limits relevant to the installation.
-
-## Privacy
-
-Microphone access should be clearly indicated to participants. Obtain appropriate consent before recording or retaining participant audio. Do not commit recordings, transcripts containing personal information, or API credentials to this repository.
+The browser displays when it is listening and shows recognized words. The project should explain third-party data flows before audience testing; do not commit private recordings, transcripts or service credentials.
