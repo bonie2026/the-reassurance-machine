@@ -1,57 +1,37 @@
-# Website User Manual
+# Website user manual
 
-## 1. Open the website
+This guide describes the inspected `simli-partner-frontend-redesign` prototype. Its source remains in the local project archive; the public repository currently contains documentation and images.
 
-The prototype has previously been run locally at:
+## Open the site
 
-`http://localhost:3003`
+From the local project directory, run `npm ci` and `npm run dev`. Its script serves `http://localhost:3003`. Keep the terminal running. The current local configuration uses Groq cloud inference with `openai/gpt-oss-20b`; the conversation requires working network access and a server-side API configuration. Never put credentials in the browser or a public issue.
 
-Open the project directory in a terminal and use the development command declared in `package.json`. The project has previously been started with:
+## Spin and enter
 
-```bash
-npm run dev
-```
+Press **Space** while the entry page has focus, or click the illustrated lever. The reels show three suit symbols. In the inspected source, a match is deliberately selected on 80% of spins; a mixed result displays “MIXED / PRESS SPACE TO TRY AGAIN.” The winning suit selects a fictional Nova mode:
 
-Keep the terminal running while using the website.
+| Matching reels | Mode |
+| --- | --- |
+| ♠ ♠ ♠ | Secure |
+| ♦ ♦ ♦ | Anxious |
+| ♣ ♣ ♣ | Avoidant |
 
-## 2. Slot-machine entry
+This is a mapping of interface symbols to response prompts, not a test of the visitor's attachment style.
 
-1. Open the homepage.
-2. Follow the on-screen instruction to activate the slot machine (the current interaction has used the Space key).
-3. Watch the three reels display playing-card suit symbols.
-4. A matching set should lead to the persona associated with that symbol in the current build.
-5. A non-matching set follows the retry behaviour implemented in the current version.
+## Converse with Nova
 
-The interface uses card-suit symbols, not visible numeric combinations such as 111, 222, or 333. Check the current code for the exact suit-to-persona mapping.
+Type into the message field and send with the arrow button or Enter. In a supported browser, grant microphone access, **hold Space to speak and release to send**, or click the microphone control to start and stop listening. The page shows interim recognized words so you can tell what it heard. The Pause reply and End conversation buttons are available in the active session.
 
-## 3. Talk to Nova
+The current path separates four functions: browser speech recognition; Groq cloud text inference; local Kokoro speech synthesis; and optional Simli lip-synced video/audio. Kokoro is a voice model, **not** a local conversational language model. If the avatar is unconfigured, a text interface can still be available.
 
-1. Enter a message in the conversation interface and send it.
-2. Wait for the model to generate a response.
-3. If voice input is enabled, grant microphone permission and follow the on-screen recording instruction.
-4. Check any transcription or recording feedback shown by the interface.
-5. If avatar speech is enabled, the generated response may also be presented through the avatar.
+## If something does not work
 
-Keyboard controls and voice behaviour may change between builds; follow the instructions displayed by the running version.
+- **Page does not load:** confirm `npm run dev` is running and the terminal shows port 3003.
+- **Space does not spin:** click outside text inputs, then try again; the entry page ignores Space while an input or button has focus.
+- **Microphone does not hear you:** check browser support, permission and input device; typing remains available.
+- **No reply:** check the server log, network and server-side Groq configuration without revealing keys.
+- **No video or speech:** check Simli and Kokoro separately; a text response helps isolate the failure.
 
-## 4. The three persona modes
+## Memory and privacy
 
-- **Secure:** relatively steady and consistent conversational behaviour.
-- **Anxious:** more sensitive to changes in attention and reassurance.
-- **Avoidant:** more distant, independence-oriented conversational behaviour.
-
-These are fictional, prompt-driven interaction modes inspired by attachment theory. They do not diagnose the participant.
-
-## 5. Troubleshooting
-
-- **The page does not load:** check that the development server is running and that the terminal shows the correct local URL.
-- **Space key does not work:** click the page once to give it keyboard focus, then try again.
-- **Microphone does not work:** check browser microphone permission and the selected input device.
-- **No AI response:** check network access, API configuration, server logs, and provider availability. Never paste an API key into a public issue or chat.
-- **No avatar or speech:** test the text response first, then check the voice/avatar service configuration separately.
-
-## 6. Memory and privacy
-
-A conversation can appear continuous because previous turns are included in the current model request. This is different from persistent memory across separate visits. Do not assume the AI remembers a previous session unless the application explicitly stores and retrieves that information.
-
-Avoid entering sensitive personal information into a prototype. The project team should explain what data is collected, where it is sent, and how long it is retained before public testing.
+The page can retain recent conversation turns while open and send them again as context. This is not durable memory across visits. Avoid entering sensitive personal information into a prototype. Before public testing, the team should explain the service data flows and any retention rules.
