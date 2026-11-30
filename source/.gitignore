@@ -1,0 +1,13 @@
+# Local environment files (keys stay on your machine)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+
+# OS / editor
+.DS_Store
