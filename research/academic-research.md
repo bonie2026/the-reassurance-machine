@@ -105,7 +105,7 @@ Laurenceau, J.-P., Barrett, L. F., & Pietromonaco, P. R. (1998). Intimacy as an 
 
 Liu, T., Lo, T.-Y., Wen, K.-H., Sun, Y., & Wei, Z.-Q. (2026). Pathways of long-term AI virtual companion app use on users' attachment emotions: A case study of Chinese users. *Frontiers in Psychology, 16*, 1687686. https://doi.org/10.3389/fpsyg.2025.1687686
 
-Reis, H. T., Clark, M. S., & Holmes, J. G. (2004). Perceived partner responsiveness as an organizing construct in the study of intimacy and closeness. In D. J. Mashek & A. Aron (Eds.), *Handbook of closeness and intimacy*. Lawrence Erlbaum Associates. [Author-hosted chapter](https://www.sas.rochester.edu/psy/people/faculty/reis_harry/assets/pdf/ReisClarkHolmes_2004.pdf).
+Reis, H. T., Clark, M. S., & Holmes, J. G. (2004). Perceived partner responsiveness as an organizing construct in the study of intimacy and closeness. In D. J. Mashek & A. Aron (Eds.), *Handbook of closeness and intimacy* (pp. 201–225). Lawrence Erlbaum Associates. [Author-hosted chapter](https://www.sas.rochester.edu/psy/people/faculty/reis_harry/assets/pdf/ReisClarkHolmes_2004.pdf).
 
 Skjuve, M., Følstad, A., Fostervold, K. I., & Brandtzaeg, P. B. (2022). A longitudinal study of human–chatbot relationships. *International Journal of Human–Computer Studies, 168*, 102903. https://doi.org/10.1016/j.ijhcs.2022.102903
 
