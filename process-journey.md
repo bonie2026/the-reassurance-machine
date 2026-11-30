@@ -67,7 +67,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 ## 09 — Final prototype: a designed uncertainty
 
-![Final two-screen slot entry and Nova conversation](assets/prototypes/v08-final-interface.jpg)
+![Final two-screen slot entry and Nova conversation](assets/new%202.jpg)
 
 *V08: the same visible Nova is reached through a weighted reel result; its conversation style comes from one of three authored prompts.*
 
