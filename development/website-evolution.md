@@ -75,7 +75,7 @@ flowchart TD
 
 *Final two-screen composition: black ink on paper, playing-card suits, and one face carrying three prompt modes.*
 
-**Attempt.** Give the encounter a coherent artistic form: press space or click the lever to spin, enter after a matching result, and speak or type to Nova. The inspected `simli-partner-frontend-redesign` source sets an **80% per-spin match branch**; a mismatch asks for another attempt. The conversation component uses browser speech recognition with interim transcript feedback; server-side text inference defaults to Ollama unless environment configuration selects an OpenAI-compatible cloud path (default endpoint Groq, default model `openai/gpt-oss-20b`). Kokoro generates local speech for Simli's audio/video path when configured. **Limit.** The exact provider and model used in a particular demonstration require its runtime configuration. The inspected source has no durable cross-visit memory and no physical button input.
+**Attempt.** Give the encounter a coherent artistic form: press space or click the lever to spin, enter after a matching result, and speak or type to Nova. The inspected `simli-partner-frontend-redesign` source sets an **80% per-spin match branch**; a mismatch asks for another attempt. The conversation component uses browser speech recognition with interim transcript feedback; the inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`. An unused Ollama fallback remains in source. Kokoro generates local speech for Simli's audio/video path when configured. **Limit.** This identifies the inspected local configuration, not a network trace of each demonstration. The inspected source has no durable cross-visit memory and no physical button input.
 
 ## Technical comparison
 
@@ -90,7 +90,7 @@ This table separates a saved code path from what was demonstrably running in eac
 | V05 | Duix SDK web client and local Node server | Duix service-side configuration; **Groq not established** | Duix video session | Duix session recognition | Duix session voice | Trial and aesthetic limits → character design |
 | V06 | Two-character conversation UI | Screenshot-specific model unverified | Duix-branded Sofia/Kai screenshot; separate Simli experiments followed | Microphone control shown; provider for pictured session unverified | Device voices and streamed-service experiments existed in adjacent source, pictured route unverified | Persona differentiation, but conventional chat → slot |
 | V07 | Red slot entry plus digital human | Creator reports Groq; pictured runtime unverified | Video avatar; precise screenshot session unverified | Voice and text explored | Service or system voice varies by revision | Literal casino styling → printed identity |
-| V08 | Next.js/React final two-screen source | Ollama default or configured cloud endpoint (Groq URL default); runtime model unverified | Simli when configured, text fallback | Browser SpeechRecognition with interim words | Kokoro local TTS to Simli | No durable memory, physical control or audience study |
+| V08 | Next.js/React final two-screen source | Local configuration: Groq cloud, `openai/gpt-oss-20b`; unused Ollama code branch | Simli when configured, text fallback | Browser SpeechRecognition with interim words | Kokoro local TTS to Simli | No durable memory, physical control or audience study |
 
 ### Voice transition, stated precisely
 
