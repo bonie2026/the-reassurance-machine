@@ -71,7 +71,7 @@ flowchart TD
 
 ## V08 — The Reassurance Machine
 
-![V08: final print-style slot-machine entry and one video-based Nova](../assets/prototypes/v08-final-interface.jpg)
+![V08: final print-style slot-machine entry and one video-based Nova](../assets/new%202.jpg)
 
 *Final two-screen composition: black ink on paper, playing-card suits, and one face carrying three prompt modes.*
 
