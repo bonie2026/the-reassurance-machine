@@ -1,57 +1,15 @@
-# AI Model and Configuration
+# AI model and configuration
 
-## What is confirmed
+The final inspected text route is `simli-partner-frontend-redesign/app/api/partner/route.ts`. Configuration is server-side; **source defaults do not establish the settings used for a particular demonstration**.
 
-- The project has used **Groq** as an API provider for language-model inference during development.
-- The application uses persona instructions (system-level or equivalent prompt configuration) to shape the Nova character's conversational behaviour.
-- Conversation context may be included in requests so the model can respond to earlier turns in the active conversation.
+| Route | Selection and model |
+| --- | --- |
+| Local default | `AI_PROVIDER` absent or `ollama`; `lib/ollama.ts` calls `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/api/chat`) and defaults to the `nova-female` local model for Nova. A legacy `nova-male` branch remains in source. |
+| Cloud | When `AI_PROVIDER` selects the non-Ollama branch, `AI_BASE_URL` defaults to `https://api.groq.com/openai/v1`, with `AI_API_KEY` required and `AI_MODEL` defaulting to `openai/gpt-oss-20b`. The endpoint is OpenAI-compatible. |
+| Gemini | A separate inherited Gemini Live component and token route exist, but the inspected final `Partner.tsx` uses `/api/partner`. |
 
-## Exact model ID: verify from the running project
+The team also discussed `llama-3.3-70b-versatile`; discussion does not confirm its use in a running session. An environment override may change the cloud model. Record actual runtime values without revealing credentials if documenting a specific installation.
 
-The exact model identifier must be copied from the current source code or environment configuration. `llama-3.3-70b-versatile` was previously considered during development, but this note does **not** confirm that it is the model currently being called.
+`lib/personalities.ts` supplies secure, anxious and avoidant instructions for one Nova character. These are prompt-conditioned fictional styles, with selected trigger phrases, not learned attachment categories. The model receives up to 40 recent messages with a system prompt. The browser holds histories during the page lifetime; no persistent cross-visit memory is shown in the inspected source. This distinction matters because the artwork asks who controls apparent continuity.
 
-Before release, inspect the model configuration and record:
-
-| Setting | Value to record |
-|---|---|
-| Provider | Groq |
-| Exact model ID | Verify in active code/config |
-| API endpoint | Verify in active code/config |
-| Request format | Verify in active code |
-| Token / response limits | Verify in active code/config |
-| Streaming enabled | Verify in active code |
-| Fallback model | Record if implemented |
-
-## Persona layer
-
-The model is prompted to simulate one of three attachment-inspired interaction styles:
-
-- Secure
-- Anxious
-- Avoidant
-
-The prompt is a behavioural instruction layer, not model fine-tuning. Unless the project has separately trained or fine-tuned model weights, describe the personas as **prompt-conditioned behaviours**, not three separately trained AI models.
-
-## Memory and conversation continuity
-
-Distinguish these mechanisms:
-
-1. **Current-turn input** — the latest user message.
-2. **Conversation context** — previous messages sent again with a new request.
-3. **Session storage** — messages retained by the frontend while the session remains active.
-4. **Persistent memory** — information stored and retrieved across separate visits or sessions.
-
-Do not claim persistent memory unless the current code implements storage and retrieval across sessions and this has been tested.
-
-## API key safety
-
-Keep credentials in environment variables or a secure server-side configuration. Never put a real API key in a public repository, frontend bundle, README, screenshots, or example configuration.
-
-Use placeholders in `.env.example`, for example:
-
-```env
-GROQ_API_KEY=your_key_here
-GROQ_MODEL=your_model_id_here
-```
-
-Only include variable names that match the actual application configuration.
+Never publish environment files, keys, private conversations or participant recordings. See [architecture](../documentation/system-architecture.md) and [journey](../process-journey.md).
