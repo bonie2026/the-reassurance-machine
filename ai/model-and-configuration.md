@@ -1,6 +1,8 @@
 # AI model and configuration
 
-The final inspected text route is `simli-partner-frontend-redesign/app/api/partner/route.ts`. On 30 November 2026, the local server configuration selected `AI_PROVIDER=cloud`, a Groq API endpoint and `AI_MODEL=openai/gpt-oss-20b`. No credentials are published here. This confirms the configured route, not a network trace of each demonstration. The source's fallback default is a separate fact.
+The final text route is [`source/app/api/partner/route.ts`](../source/app/api/partner/route.ts). On 30 November 2026, the local server configuration selected `AI_PROVIDER=cloud`, a Groq API endpoint and `AI_MODEL=openai/gpt-oss-20b`. No credentials are published here; [`source/.env.example`](../source/.env.example) lists the same variables with placeholder values.
+
+**What this check shows.** It confirms which route the server was configured to use. It is not a network trace of each demonstration, and other documents in this repository refer back to this page rather than repeating the caveat. The source's fallback default is a separate fact.
 
 | Route | Selection and model |
 | --- | --- |
