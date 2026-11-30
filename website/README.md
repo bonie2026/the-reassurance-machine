@@ -11,6 +11,6 @@ npm ci
 npm run dev
 ```
 
-Its package script binds to `127.0.0.1:3003`; open `http://localhost:3003`. A full avatar session requires local server-side configuration for the selected inference provider and Simli, plus the Kokoro voice worker. The UI can fall back to text when Simli is not configured. Browser speech recognition requires compatible browser support and microphone permission. The separate Gemini starter route is not the inspected final conversation path.
+Its package script binds to `127.0.0.1:3003`; open `http://localhost:3003`. The inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`, plus Simli and a Kokoro speech worker for the full avatar path. The source also contains an unused Ollama fallback; this configured build does not run a local conversational model. The UI can fall back to text when Simli is not configured. Browser speech recognition requires compatible browser support and microphone permission. The separate Gemini starter route is not the inspected final conversation path.
 
 Do not copy `.env.local`, service tokens, `node_modules`, `.next`, downloaded model weights, private conversations, or unlicensed fonts and avatar assets into this public repository. A clean, publishable source export and reproducible run test remain outstanding. See [configuration](../ai/model-and-configuration.md) and [architecture](../documentation/system-architecture.md).
