@@ -25,11 +25,11 @@ flowchart LR
   A["Pull the lever or press Space"] --> B["Three reels"]
   B -->|matching suits| C["Secure, anxious or avoidant Nova"]
   B -->|mixed suits| A
-  C --> D["Type or hold space to speak"]
+  C --> D["Hold Space to speak, release to send<br/>or open the chat panel to type"]
   D --> E["Reply, voice and optional avatar"]
 ```
 
-The design moves from a paper-like black-and-white machine with restrained red ink to a darker conversation scene. Sound accompanies the spin; the user's action triggers the transition. The same female-presenting avatar carries all three modes. [Follow the illustrated development journey](process-journey.md).
+The design moves from a paper-like black-and-white machine with restrained red ink to a darker conversation scene. Sound accompanies the spin; the user's action triggers the transition. In the conversation, voice is the default: the visitor holds Space to speak and releases it to send, after allowing microphone access on first use. Typing is tucked into a chat panel opened from the top-right corner. The same female-presenting avatar carries all three modes. [Follow the illustrated development journey](process-journey.md).
 
 ## Explore the archive
 
