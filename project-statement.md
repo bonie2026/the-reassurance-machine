@@ -4,7 +4,7 @@
 
 *The final slot-machine entry. A mixed result invites another spin; a matching result selects one of Nova’s three prompt modes.*
 
-**The Reassurance Machine** is an interactive artwork by Group 8 for Critical Practice in Creative Technology at Goldsmiths, University of London. It asks: **How does AI shape users’ return for emotional reassurance, and who controls the continuity?**
+**The Reassurance Machine** is an interactive artwork by Group 8. It asks: **How does AI shape users’ return for emotional reassurance, and who controls the continuity?**
 
 A visitor activates a slot machine with a lever or the space bar. Three matching playing-card suits open a conversation with Nova; a mixed outcome asks for another spin. The match is weighted to occur on 80% of spins in the inspected code. Behind the apparent chance is a decision made by the authors. The winning combination selects one of three attachment-informed fictional response modes: secure, anxious or avoidant. The same face can sound steady, worried or distant.
 
