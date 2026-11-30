@@ -1,103 +1,72 @@
+![The Reassurance Machine, a typographic cover with three matching reels](assets/cover.svg)
+
 # The Reassurance Machine
 
-An interactive AI companion project exploring emotional reassurance, uncertainty, attachment styles, and who controls the continuity of human–AI relationships.
+**Group 8 · MA Computational Arts · Critical Practice in Creative Technology · Goldsmiths, University of London · 2026**
 
-> **Group 8 — Critical Practice in Creative Technology, Goldsmiths, University of London**
+> **Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
-## Project overview
+An interactive artwork in two scenes: a visitor spins a printed slot machine, then meets Nova, an AI companion whose conversational manner is selected by the reels. Chance seems to decide the encounter, while the code sets its odds, prompt, voice, available context and ending. The work asks who authors the feeling of an ongoing relationship.
 
-The Reassurance Machine combines a slot-machine-inspired entry experience with an AI companion conversation. Participants encounter a randomly assigned conversational persona and interact with the character through the website's available text and voice interfaces.
+| Encounter | Critical question |
+| --- | --- |
+| Three playing-card symbols spin; a match enters the conversation, a mixed result invites another spin. | Who decides when another attempt is possible? |
+| One face speaks in three attachment-informed modes. | How can the same interface appear steady, anxious or distant? |
+| Recent turns are passed back to a model. | What looks like memory, and who can interrupt it? |
 
-The project asks:
+The **80% match probability** is an authored per-spin setting in the inspected frontend, not an observed audience result. The three modes are fictional behaviours shaped by prompts, not diagnoses or separately trained models.
 
-**How does AI shape users' return for emotional reassurance, and who controls the continuity?**
+## The experience
 
-Rather than treating the AI as a neutral assistant, the project examines how interface design, probabilistic outcomes, persona instructions, conversational context, voice, and avatar presentation can shape a user's experience of an ongoing relationship.
-
-## Experience flow
-
-1. **Slot-machine entry** — the participant activates three spinning reels.
-2. **Symbol match** — the interface uses playing-card suit symbols. A matching set determines the persona; a non-matching set follows the retry behaviour implemented in the current build.
-3. **AI companion** — the participant enters a conversation with Nova.
-4. **Text / voice interaction** — the participant communicates using whichever input modes are enabled in the running version.
-5. **AI response** — the application sends the conversation and persona instructions to the configured language-model service and presents the response.
-
-The project has used a target matching probability of approximately 80%. Treat this as a code-level design setting, not a measured user-study result. Verify the current source before describing the exact probability or symbol-to-persona mapping.
-
-## Research focus
-
-The prototype explores three simulated attachment-inspired conversational modes:
-
-- **Secure** — relatively consistent and steady responses.
-- **Anxious** — more sensitive to shifts in attention and reassurance.
-- **Avoidant** — places greater emphasis on independence and emotional distance.
-
-These are creative simulations informed by attachment concepts, not psychological assessments or diagnoses of participants. The AI does not possess human emotions or an actual attachment style.
-
-## Technical architecture
-
-The application is a combination of several layers:
-
-| Layer | Responsibility |
-|---|---|
-| Web frontend | Renders the slot-machine and conversation interfaces; handles user interaction |
-| Randomisation logic | Selects symbols and determines whether a matching result is produced |
-| Persona / prompt layer | Supplies the selected character's behavioural instructions |
-| Conversation context | Sends relevant message history with a request, subject to the app's implementation |
-| Language-model API | Generates the conversational text response |
-| Voice and avatar services | Optional speech recognition, speech generation, and avatar presentation, depending on the configured integrations |
-
-**Model and service configuration must be confirmed against the current source code and deployment settings.** Groq has been used as the language-model API provider during development. The exact model ID, voice provider, avatar integration, and whether conversation history persists across sessions should be documented from the active code/configuration rather than assumed. Never commit API keys or private environment files.
-
-See [System Architecture](documentation/system-architecture.md) and [AI Configuration](ai/model-and-configuration.md).
-
-## Repository structure
-
-```
-the-reassurance-machine/
-├── README.md
-├── .gitignore
-├── research/
-│   ├── research-question.md
-│   └── references.md
-├── ai/
-│   └── model-and-configuration.md
-├── documentation/
-│   ├── system-architecture.md
-│   └── user-manual.md
-├── voice-and-avatar/
-│   └── integration-notes.md
-├── presentation/
-│   └── README.md
-└── website/
-    └── README.md
+```mermaid
+flowchart LR
+  A["Space or click lever"] --> B["Three reels"]
+  B -->|matching suits| C["Secure, anxious or avoidant Nova"]
+  B -->|mixed suits| A
+  C --> D["Type or hold space to speak"]
+  D --> E["Reply, voice and optional avatar"]
 ```
 
-The source-code folder and final media/document assets still need to be added from the project working directory.
+The design moves from a paper-like black-and-white machine with restrained red ink to a darker conversation scene. Sound accompanies the spin; the user's action triggers the transition. The same female-presenting avatar carries all three modes. [Follow the illustrated development journey](process-journey.md).
 
-## Running the website
+## Research and artistic context
 
-The project has previously been run locally at:
+Attachment theory provides a vocabulary for expectations of closeness; **perceived partner responsiveness** describes the sense that another party understands and responds to us. We translate those ideas into contrasting scripted behaviours, without claiming that a chatbot has an attachment style. The variable reel outcome makes uncertainty visible, while the prompt and bounded message context expose how a platform can construct continuity. Foucault's account of power is a critical lens on who defines the rules, rather than evidence of audience effects. See [research framing](research/research-question.md) and [references](research/references.md).
 
-`http://localhost:3003`
+| Mode | Authored conversational tendency | Design tension |
+| --- | --- | --- |
+| Secure | Consistent, comparatively steady replies | Reassurance can feel dependable even when mediated by rules. |
+| Anxious | Sensitivity to pauses and shifts in closeness | Ambiguity may invite interpretation and a further turn. |
+| Avoidant | More distance and emphasis on independence | Withholding can also shape a visitor's response. |
 
-The exact start command depends on the current frontend package configuration. In the working project directory, inspect `package.json` and use its declared development script (previously, the project was started with `npm run dev`). Keep the terminal process running while using the local site.
+## Technical system
 
-The website source has not yet been uploaded to this repository. Add the current project files under `website/` after reviewing them and removing secrets, local dependencies, build output, and private user data.
+```mermaid
+flowchart TD
+  A["Next.js / React: reels and conversation"] --> B["Next.js server route /api/partner"]
+  B --> C["Ollama default or configured cloud endpoint"]
+  C --> B
+  B --> D["Kokoro local speech worker"]
+  D --> E["16 kHz PCM to Simli avatar"]
+  A --> F["Browser speech recognition"]
+  F --> A
+  E --> A
+```
 
-## Security and privacy
+The inspected build is `simli-partner-frontend-redesign`. The server route defaults to Ollama; a configured OpenAI-compatible cloud path defaults to Groq. The exact provider and model used during any demonstration require checking the running server's environment. Gemini Live code remains from a starter experiment but is not the final conversation component. Browser speech recognition shows interim words; Kokoro supplies generated speech and Simli receives audio for the face when configured. A text-only fallback exists. There is **no verified durable memory across visits**, physical button integration or controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
 
-- Do not commit `.env`, API keys, access tokens, private credentials, or local configuration containing secrets.
-- Do not upload identifiable participant conversations or recordings without appropriate consent.
-- Do not commit `node_modules/`, build caches, or machine-specific files.
-- Keep a safe `.env.example` containing variable names only, with placeholder values.
-- Check third-party service terms and data handling before public demonstrations.
+## Development at a glance
 
-## Project status
+Research into AI companionship and responsiveness → physical button and sensor concepts → local Ollama experiment → chatbot, 3D and digital-human tests → one Nova with three prompt modes → printed slot-machine identity → browser voice, Kokoro and Simli integration. The [process journey](process-journey.md) records what changed and why, including unsuccessful integrations.
 
-This repository is the documentation foundation for the project. The live application source, final screenshots/video, presentation files, references, and exportable user manual should be added after their current versions are collected and checked.
+## Run the inspected website
 
-## Credits
+The working source currently resides in the local project archive, **not yet in this public repository**. From `simli-partner-frontend-redesign`, install dependencies with `npm ci`, configure the server-side environment locally, and run its declared development script with `npm run dev` (the project has been viewed at `http://localhost:3003`). The full voice/avatar route additionally needs the local voice worker and valid service configuration; text-only mode is available when Simli is unconfigured. See [website notes](website/README.md) before attempting a clean deployment. Never commit the environment file or keys.
 
-Group 8 — Critical Practice in Creative Technology  
-Goldsmiths, University of London
+## Critical reflection
+
+The piece stages an encounter whose unpredictability is designed. It cannot show whether actual visitors become dependent or return in real life. Persona scripts, the match probability and the amount of context passed to the model are choices made by the authors and the services they use. Future work would test this encounter with consent, document data handling, and consider a physical control and explicit interruption of conversational context.
+
+**Read further:** [project statement](project-statement.md) · [process journey](process-journey.md) · [research references](research/references.md) · [system architecture](documentation/system-architecture.md) · [user manual](documentation/user-manual.md)
+
+**Credits:** Group 8, Goldsmiths, University of London. Original cover graphic created for this repository. Third-party references and service assets require individual publication checks; this documentation does not claim ownership of them.
