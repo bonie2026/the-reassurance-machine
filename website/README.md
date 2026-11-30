@@ -1,16 +1,24 @@
 # Website implementation status
 
-The inspected final source is the local `simli-partner-frontend-redesign` Next.js/React project. It has **not yet been added here**: this directory documents how to run the inspected local source while asset and licence review continues.
+The final Next.js/React source is published in [`source/`](../source/). It was developed locally as `simli-partner-frontend-redesign`. Earlier experiments (`digital-human/`, `duix-partner/`, `simli-partner/`) remain in the group's local archive and are not needed to run it; they are described in the [website evolution](../development/website-evolution.md).
 
 ## Local development
 
-From that project directory:
+Requires Node.js 20.9 or later. From `source/`:
 
 ```sh
 npm ci
+cd voice-service && npm ci && cd ..
+cp .env.example .env.local   # then add your own AI_API_KEY and SIMLI_API_KEY
 npm run dev
 ```
 
-Its package script binds to `127.0.0.1:3003`; open `http://localhost:3003`. The inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`, plus Simli and a Kokoro speech worker for the full avatar path. The source also contains an unused Ollama fallback; this configured build does not run a local conversational model. The UI can fall back to text when Simli is not configured. Browser speech recognition requires compatible browser support and microphone permission. The separate Gemini starter route is not the inspected final conversation path.
+The dev script binds to `127.0.0.1:3003`; open `http://127.0.0.1:3003`. The configuration uses Groq cloud inference with `openai/gpt-oss-20b` (`AI_PROVIDER=cloud`), plus Simli and a local Kokoro speech worker for the full avatar path. Kokoro downloads its speech model on first use. The UI falls back to text when Simli is not configured. Browser speech recognition requires compatible browser support and microphone permission. The unused Ollama and Gemini Live code paths are not needed for this setup.
 
-Do not copy `.env.local`, service tokens, `node_modules`, `.next`, downloaded model weights, private conversations, or unlicensed fonts and avatar assets into this public repository. A clean, publishable source export and reproducible run test remain outstanding. See [configuration](../ai/model-and-configuration.md) and [architecture](../documentation/system-architecture.md).
+## Physical lever
+
+In the installation, a physical lever is plugged into the computer as a keyboard-style input that sends the Space key. The web app only listens for Space, so the lever needs no extra code.
+
+## Not included in this repository
+
+`.env.local`, service tokens, `node_modules`, `.next`, downloaded Kokoro model weights, private conversations and recordings are excluded. See [configuration](../ai/model-and-configuration.md) and [architecture](../documentation/system-architecture.md).
