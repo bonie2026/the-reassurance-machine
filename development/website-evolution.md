@@ -1,6 +1,6 @@
 # Website prototype evolution — eight interfaces
 
-**The Reassurance Machine · Group 8, Goldsmiths**
+**The Reassurance Machine · Group 8**
 
 These eight original screenshots come from the local project's numbered `Interface /` folders. Their order is the group's visual development sequence. A screenshot documents what the interface looked like; it does not prove that every service was connected at the moment of capture. “Creator recollection,” “source verified,” and “unconfirmed” are used deliberately below.
 
