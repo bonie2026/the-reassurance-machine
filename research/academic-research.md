@@ -1,6 +1,6 @@
 # Academic research
 
-**The Reassurance Machine · Group 8 · Critical Practice in Creative Technology · Goldsmiths, University of London**
+**The Reassurance Machine · Group 8**
 
 > **Final research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
