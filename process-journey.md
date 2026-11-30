@@ -25,7 +25,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 **Question.** How could a visitor feel the difference between initiating an encounter and controlling its outcome? A physical button and screen, a slot-machine action, and a sensor-based alternative were considered in the 16–24 November concept records.
 
-**Attempt and constraint.** The slot gave another try a recognizable gesture and made chance visible. A future ESP32 or Arduino button was discussed, but not wired into the inspected frontend. A clickable lever and space bar provided an operational equivalent for the web prototype. We retained the slot because it exposes the designed invitation to repeat; we do not claim that the artwork reproduces gambling behaviour.
+**Attempt and constraint.** The slot gave another try a recognizable gesture and made chance visible. An ESP32 or Arduino button was discussed. The installation instead uses a physical lever plugged into the computer as a keyboard-style input that sends the Space key, so the web app needs no lever-specific code. The space bar and a clickable on-screen lever do the same thing in the web prototype. We retained the slot because it exposes the designed invitation to repeat; we do not claim that the artwork reproduces gambling behaviour.
 
 ![Earlier printed slot-machine concept, before the final suit-symbol interface](assets/early-slot-sketch.jpg)
 
@@ -35,7 +35,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 **Question.** Could the character run locally without a hosted inference service? We installed Ollama and explored a Qwen-class 4B model. The project record describes difficulty connecting the earlier website to the local service around port 3002. That was an integration obstacle, not proof that local inference itself was impossible.
 
-**Change of direction.** We explored a hosted OpenAI-compatible endpoint, often described in team notes as Groq. The final source retains an Ollama fallback, but the inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`. The local conversation model was an earlier experiment, not part of this configured final route. A configuration check cannot establish a network trace for every presentation. The choice of provider became another example of control over availability and continuity.
+**Change of direction.** We explored a hosted OpenAI-compatible endpoint, often described in team notes as Groq. The final source retains an Ollama fallback, but the inspected local configuration selects Groq cloud inference with `openai/gpt-oss-20b`. The local conversation model was an earlier experiment, not part of this configured final route. The choice of provider became another example of control over availability and continuity.
 
 ## 05 — Digital humans and early websites: a body is not yet a relationship
 
@@ -79,7 +79,7 @@ This is a chronology of making and reconsidering, drawn from the Group 8 researc
 
 *V08: the same visible Nova is reached through a weighted reel result; its conversation style comes from one of three authored prompts.*
 
-The inspected `simli-partner-frontend-redesign` source implements a two-scene Next.js/React prototype. A matching reel selects secure, anxious or avoidant Nova; a mismatch invites another spin. A visitor can type or use supported browser voice input. The server sends a system prompt and up to 40 recent messages to the selected inference path. Browser-held histories provide continuity during the page lifetime. **There is no verified durable memory across visits**, programmed memory erasure, physical button connection or controlled participant study. The [system architecture](documentation/system-architecture.md) covers the source path in detail.
+The final source, published in [`source/`](source/), implements a two-scene Next.js/React prototype. A matching reel selects secure, anxious or avoidant Nova; a mismatch invites another spin. A visitor can type or use supported browser voice input. The server sends a system prompt and up to 40 recent messages to the selected inference path. Browser-held histories provide continuity during the page lifetime. In the installation the reels are started by a physical lever that sends the Space key. **There is no verified durable memory across visits**, programmed memory erasure or controlled participant study. The [system architecture](documentation/system-architecture.md) covers the source path in detail.
 
 ```mermaid
 flowchart LR
@@ -94,12 +94,12 @@ flowchart LR
 
 The making changed the question. The first prototypes asked whether a user could speak to an AI; the next asked how a face and voice alter that exchange. The final interface asks **who defines its odds, responsiveness and continuity**. The machine may appear uncertain to a visitor, yet the 80% threshold is stable in the code. Nova may seem to remember, yet the context is bounded and temporary.
 
-We cannot infer actual attachment, dependency or return from a functioning prototype. Further work could connect the proposed physical control, stage an explicit interruption of context, and study audience interpretation with consent. It should also explain service data flows and distinguish the user's decision to continue from the platform's power to keep the character available. The encounter remains a critical question made tangible, not an intervention designed to cultivate emotional reliance.
+We cannot infer actual attachment, dependency or return from a functioning prototype. Further work could stage an explicit interruption of context and study audience interpretation with consent. It should also explain service data flows and distinguish the user's decision to continue from the platform's power to keep the character available. The encounter remains a critical question made tangible, not an intervention designed to cultivate emotional reliance.
 
 ## Evidence trail
 
 - `Report and slides/critical pre1.pdf`: the early research question, five-study slide and references.
 - `Report and slides/new group8_presentation_handoff_report.docx`: 24 November account of concepts and what was then still planned.
 - `Interface /01`–`08`: original screenshots, documented individually in [Website Prototype Evolution](development/website-evolution.md).
-- `Code/digital-human/`, `Code/duix-partner/`, `Code/simli-partner/` and the final local `simli-partner-frontend-redesign/`: version-specific experiments and inspected source.
+- `Code/digital-human/`, `Code/duix-partner/`, `Code/simli-partner/` and the final `simli-partner-frontend-redesign/` (published here as [`source/`](source/)): version-specific experiments and the final source.
 - [Academic Research](research/academic-research.md) distinguishes literature findings from the group's interpretations.
