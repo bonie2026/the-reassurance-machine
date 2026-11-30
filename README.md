@@ -4,7 +4,7 @@
 
 # The Reassurance Machine
 
-**Group 8 · MA Computational Arts · Critical Practice in Creative Technology · Goldsmiths, University of London · 2026**
+**Group 8 · The Reassurance Machine · 2026**
 
 > **Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
@@ -79,4 +79,8 @@ The piece stages an encounter whose unpredictability is designed. It cannot show
 
 **Read further:** [project statement](project-statement.md) · [academic research](research/academic-research.md) · [website evolution](development/website-evolution.md) · [research references](research/references.md) · [system architecture](documentation/system-architecture.md) · [user manual](documentation/user-manual.md)
 
-**Credits:** Group 8, Goldsmiths, University of London. Original cover graphic created for this repository. Third-party references and service assets require individual publication checks; this documentation does not claim ownership of them.
+## AI use and acknowledgements
+
+The Group 8 team conducted the research, selected and interpreted the sources, and developed the artwork's question, concept and creative direction. ChatGPT and Gemini assisted with technical work, including coding, debugging and exploring implementation options. ChatGPT also assisted in editing this repository's documentation. The team reviewed the decisions and published materials; using these tools to write code does not mean ChatGPT or Gemini was the conversation model in a given prototype. [Version-specific model evidence](development/website-evolution.md) is documented separately.
+
+We thank Goldsmiths, University of London, and the Critical Practice in Creative Technology course for the context in which this group project was developed. Third-party reference imagery and avatar services remain the work of their respective creators; inclusion here does not assert ownership.
