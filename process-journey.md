@@ -1,93 +1,105 @@
-# Process journey
+# Process journey — from question to encounter
 
-**Group 8 · Goldsmiths · November 2026**  
-**Question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
+**The Reassurance Machine · Group 8 · Goldsmiths · November 2026**  
+**Research question:** How does AI shape users’ return for emotional reassurance, and who controls the continuity?
 
-This chronology is drawn from the dated local research archive, handoff report, prototype folders and inspected final source. A screenshot records a design state, not a tested audience outcome. The [technical architecture](documentation/system-architecture.md) documents the final inspected path.
+This is a chronology of making and reconsidering, drawn from the Group 8 research presentation, the 24 November handoff report, dated screenshots and local source folders. A screenshot records an interface state; it does not confirm that every API was live. [Academic research](research/academic-research.md) develops the theory and five presentation studies. [Website prototype evolution](development/website-evolution.md) gives the eight full-size interface screenshots and source-checked comparison.
 
-## Stage 01 — Initial research
+## 01 — Initial research: what makes a response feel personal?
 
-**Investigating:** AI companionship, simulated memory, self-disclosure and perceived responsiveness. **Attempt:** a literature and reference board alongside questions about icebreakers, everyday conversation and follow-up. **Result:** the initial focus on whether a companion remembers felt too narrow to explain why someone might return. **Decision:** examine the conditions under which continuity *appears* possible. This moves the research question from personality alone to the design of an encounter.
+**Question.** Why might someone seek another response from an AI companion? The earliest work looked at icebreakers, disclosure, simulated memory and the feeling of being remembered. The 21-page `critical pre1.pdf` presentation asked about emotional reassurance, interrupted continuity and control over an AI companion relationship.
 
-![Research moodboard assembled from slot, zine, character and digital-human references](assets/research-board.jpg)
+**Attempt and outcome.** We gathered research on longitudinal chatbot use, changes to companion platforms and users' mixed feelings about artificial empathy. The image below records visual references, while the [academic archive](research/academic-research.md) identifies the five papers actually shown in the presentation. We learned that “remembering” alone could not account for trust, waiting or an unsettling response. That moved the project toward *the conditions of return*.
 
-*Group 8 research board. These are third-party visual references collected during development, not original interface screens; their source credits and reuse permissions should be established before using individual images outside this contextual board.*
+![Group 8's research board of slot-machine, zine and digital-human references](assets/research-board.jpg)
 
-## Stage 02 — Research question development
+*Research board assembled from third-party references; the images are contextual research material, not original interface work. Individual source credits and reuse permissions remain to be established.*
 
-The first formulation asked how simulated memory shapes return for reassurance. Discussion of trust, uncertainty and the fragile control of a relationship broadened it to the published question above. Attachment vocabulary offered three contrasting fictional scenarios, but there was no basis to classify participants or claim psychological effects. The three modes became properties of Nova's prompts.
+## 02 — Research question development: from memory to control
 
-## Stage 03 — Concept and installation exploration
+**Question.** Does a sense of continuity depend only on what a chatbot recalls? The early question centred on simulated memory. The later wording—“How does AI shape users’ return for emotional reassurance, and who controls the continuity?”—also makes room for uncertainty, intermittent response and unequal agency.
 
-A physical button, slot-machine action and sensor-driven encounter were considered. The slot made repeated attempts and uneven outcomes legible at a glance. A separate ESP32/Arduino trigger was discussed, but no hardware connection is present in the inspected final frontend. The working interface uses a clickable lever and space bar: a practical route to test the central interaction before building a physical enclosure.
+**Change of direction.** We treated reassurance as a question rather than a promised benefit. A return might be associated with familiarity or perceived responsiveness; it might also involve ambivalence. The group did not measure these motives in its own audience. This shift required an artwork in which the system's rules could be *encountered*, not only explained on a slide.
 
-## Stage 04 — Local AI model experiments
+## 03 — Installation concepts: giving repetition a physical form
 
-The team installed Ollama and investigated a Qwen-class 4B model to run inference locally. The website connection through an earlier local port proved unreliable during development; this is an integration difficulty, not evidence that local models cannot work. A hosted OpenAI-compatible path, often configured through Groq, provided another route. The final server preserves both: **Ollama is the source default; environment settings can select the cloud path**. The exact model in any live demonstration cannot be inferred from source defaults.
+**Question.** How could a visitor feel the difference between initiating an encounter and controlling its outcome? A physical button and screen, a slot-machine action, and a sensor-based alternative were considered in the 16–24 November concept records.
 
-## Stage 05 — Early digital-human prototypes
+**Attempt and constraint.** The slot gave another try a recognizable gesture and made chance visible. A future ESP32 or Arduino button was discussed, but not wired into the inspected frontend. A clickable lever and space bar provided an operational equivalent for the web prototype. We retained the slot because it exposes the designed invitation to repeat; we do not claim that the artwork reproduces gambling behaviour.
 
-The eight numbered folders in the local `Interface /` archive provide a clearer visual sequence than the source folder names alone. Each is a design snapshot, not necessarily a separate release. The screenshots below show how the group moved from a basic text exchange toward a character with a face, voice and a staged entrance.
+![Earlier printed slot-machine concept, before the final suit-symbol interface](assets/early-slot-sketch.jpg)
 
-| Interface | What the screenshot shows | What it taught us |
-| --- | --- | --- |
-| 01 · Chatbox | A plain text conversation. | Conversational content worked as a starting point, but did not make the system's control of the encounter visible. |
-| 02 · Robot | A friendly illustrated robot beside chat. | A character made the exchange more legible, yet its visual language suggested a generic assistant. |
-| 03 · Illustration | A stylised character and warm interface. | Persona and graphic identity could be designed together. |
-| 04 · 3D model | A rendered human figure in a conversational page. | A more human face changed the apparent intimacy, while local modelling and animation remained a separate production challenge. |
-| 05 · Video avatar | A human video face with input controls. | Video-based presence offered facial movement beyond a static 3D model. |
-| 06 · Conversation layout | A larger video/character view with a dialogue panel. | The interface could put the face at the centre while keeping typed and spoken interaction visible. |
-| 07 · Slot integration | Casino-inspired entry and dialogue experiments. | The arrival itself became an authored event: the visitor had to spin before speaking. |
-| 08 · Printed final | Black-and-white reels and one female-presenting Nova face. | One face with three prompt modes made the system's variable behaviour the focus. |
+*An early 24 November machine image from the local archive. Its numerals and imagery were later revised.*
 
-### Eight interface snapshots
+## 04 — Local AI experiments: who runs the conversation?
 
-| 01 · Text chat | 02 · Robot |
-| --- | --- |
-| ![Early plain chatbox interface](assets/interface-01-chatbox.jpg) | ![Robot companion interface](assets/interface-02-robot.jpg) |
-| 03 · Illustrated character | 04 · 3D character |
-| ![Illustrated character and chat interface](assets/interface-03-illustration.jpg) | ![Rendered 3D human character interface](assets/interface-04-3d-avatar.jpg) |
-| 05 · Video face | 06 · Expanded conversation |
-| ![Video-based digital-human experiment](assets/interface-05-video-avatar.jpg) | ![Video and conversation interface experiment](assets/interface-06-conversation.jpg) |
-| 07 · Casino entry | 08 · Final printed entry and Nova |
-| ![Red slot-machine iteration](assets/interface-07-slot.jpg) | ![Final print-style entry and Nova conversation](assets/final-two-screen.jpg) |
+**Question.** Could the character run locally without a hosted inference service? We installed Ollama and explored a Qwen-class 4B model. The project record describes difficulty connecting the earlier website to the local service around port 3002. That was an integration obstacle, not proof that local inference itself was impossible.
 
-The source folders supply technical detail behind those screens. `digital-human/` used a procedural Three.js robot; `realistic-redesign/` tested GLB models; `dream-redesign/` and `partner-redesign/` explored illustrated and conventional conversation layouts. Earlier voice experiments used the browser's `speechSynthesis` API and selectable system voices, including familiar macOS voice names where available. Those voices depended on the visitor's device and browser. `duix-partner/` explored a separately hosted, video-streamed digital human through its SDK; it did not inherit the final Groq/Ollama route. `simli-partner/` then supplied the streamed avatar route adapted into the final two-screen frontend. This sequence explains the move from text, through locally rendered figures and device speech, to an externally streamed face with a separate model and voice pipeline. It does not imply every provider was simultaneously active in the final build.
+**Change of direction.** We explored a hosted OpenAI-compatible endpoint, often described in team notes as Groq. The final server retains an Ollama default and a configurable cloud branch. Which one ran during a given demo depends on private environment settings, so the public documentation does not assert an unverified model. The choice of provider became another example of control over availability and continuity.
 
-## Stage 06 — Character and persona development
+## 05 — Digital humans and early websites: a body is not yet a relationship
 
-Earlier writing gave female and male Nova variants separate personalities and histories. The later design uses one visible female-presenting Nova with **secure, anxious and avoidant** prompt modes. This change directs attention from choosing a character's gender to noticing how the same apparent person changes behaviour. Trigger phrases and example tones are authored cues, not training data or an attachment classifier. The prompts avoid claiming real feelings or invented shared memories.
+**Question.** How much does the visible body change a text exchange? The eight numbered interface records start with a white chatbox, then a green robot, a surreal illustrated character, a locally rendered human model and a video face. Their full-size images, captions and technical comparison are in [Website Prototype Evolution](development/website-evolution.md).
 
-## Stage 07 — Visual identity and interface redesign
+**Experiments.** The plain chatbox checked basic conversation but had little character. A green robot offered friendliness, yet its captured demo was not connected to live AI and its cartoon style resembled familiar assistants. A *Paprika*-influenced illustration gave the interface a distinctive atmosphere. The local Three.js/GLB human model sought intimacy through realism; its mouth motion was approximate and its source's default inference endpoint was DeepSeek, despite the group's broader Groq experiments. A Duix SDK experiment supplied a service-hosted video session but had trial and voice limitations. The technical lesson was that a realistic face does not itself reveal who sets the terms of an encounter.
 
-A conventional light chat view gave way to a black-and-white, print-like slot machine, restrained red accents, drifting playing-card symbols and a darker conversation scene. Design discussions moved from numeric triples (111/222/333) to matching suits. A paper-turn transition replaced a zoom-like scene change. Matching odds were revised from an earlier 70% proposal to `Math.random() < 0.8` in `SlotMachineEntry.tsx`: 80% of spins deliberately match; the other branch deliberately mismatches. The visible chance is thus governed by an authored rule.
+![Locally rendered human-avatar experiment](assets/prototypes/v04-3d-human.jpg)
 
-## Stage 08 — Voice and avatar integration
+*V04, a 3D body in a light purple interface. The image documents appearance; see the evolution page for model and voice qualifications.*
 
-The Simli/Gemini starter included a Gemini Live route. The final inspected `Partner.tsx` instead calls the server-backed `/api/partner` text route, uses browser speech recognition for input and local Kokoro for speech output. Speech is converted to PCM for Simli's lip-synced face when the service is configured; text-only fallback remains available. Holding space records and releasing sends, with interim recognized words visible. This addressed a concrete interface problem: without feedback, a visitor could not tell whether the microphone had heard them. A proposed Kate face cannot be confirmed from a named source asset or runtime capture.
+## 06 — Character and persona: what changes when the face stays the same?
 
-The final pipeline replaced device-dependent speech output with locally generated Kokoro audio fed to Simli for the avatar. This keeps text inference, speech synthesis and video presentation distinct. The exact face and model used in a demonstration still depend on service configuration.
+**Question.** Could an AI character seem contradictory rather than invariably agreeable? The group wrote female and male Nova variants, later shown in a two-character Sofia/Kai interface. Film characters inspired aspects of this writing, as creative references rather than diagnoses. The screenshot's **Duix label** is evidence of that interface's branding; it cannot verify a Groq–Simli runtime.
 
-## Stage 09 — Final prototype
+**Limitation and decision.** Distinct characters made the responses more varied, but a conventional gender choice directed attention to two faces rather than to the system's ability to alter a relationship. We removed that choice and kept one female-presenting Nova face. Three attachment-informed fictional prompt modes—secure, anxious and avoidant—could then vary its response style. No participant is classified, and no separate model is trained for each mode.
+
+![Earlier two-character interface with Sofia and Kai](assets/prototypes/v06-dual-character.jpg)
+
+*V06 shows the personality experiment before a single Nova carried all three prompt modes.*
+
+## 07 — Slot and interface redesign: making the rules visible
+
+**Question.** Could the installation concept structure the visitor's first action? The red casino-style V07 joined a slot entry to the video conversation. It made chance immediately legible, but the graphic treatment felt too literal and commercial for a critical artwork.
+
+**Iteration.** Numerals such as 111/222/333 became playing-card suits. The final two-dimensional machine uses paper tone, black printed marks and restrained accents. A paper-turn transition replaces a zoom-like shift. In the inspected `SlotMachineEntry.tsx`, `Math.random() < 0.8` chooses a matching triple; the other branch forces a mismatch and asks for another spin. This is an **authored probability per spin**, not a user-study finding. The visitor activates the machine, while its code decides the available outcomes.
+
+![Red slot-machine and digital-human iteration](assets/prototypes/v07-red-slot-machine.jpg)
+
+*V07 put the machine before the conversation. The later print-like redesign changed how that rule felt.*
+
+## 08 — Voice and avatar integration: separating four systems
+
+**Question.** Would hearing and seeing Nova intensify the sense of responsiveness? Early source tried browser `speechSynthesis` and device voices. The local 3D server also used macOS `say` to make WAV speech. Duix provided a distinct service-side session. A Simli/Gemini starter was then adapted; its inherited Gemini component remains in the tree, but the final inspected `Partner.tsx` calls `/api/partner` instead.
+
+**Iteration and result.** The final route separates browser speech recognition, text inference, local Kokoro speech and Simli lip-synced video when configured. Holding space and releasing sends a spoken message; interim recognized words help a visitor see whether anything was heard. A text fallback exists if Simli is unavailable. The exact model and face used in any exhibition session are runtime facts, not guaranteed by code defaults. Voice made the encounter more immediate, and exposed another dependency: the apparent presence relies on a chain of services that can fail or change.
+
+## 09 — Final prototype: a designed uncertainty
+
+![Final two-screen slot entry and Nova conversation](assets/prototypes/v08-final-interface.jpg)
+
+*V08: the same visible Nova is reached through a weighted reel result; its conversation style comes from one of three authored prompts.*
+
+The inspected `simli-partner-frontend-redesign` source implements a two-scene Next.js/React prototype. A matching reel selects secure, anxious or avoidant Nova; a mismatch invites another spin. A visitor can type or use supported browser voice input. The server sends a system prompt and up to 40 recent messages to the selected inference path. Browser-held histories provide continuity during the page lifetime. **There is no verified durable memory across visits**, programmed memory erasure, physical button connection or controlled participant study. The [system architecture](documentation/system-architecture.md) covers the source path in detail.
 
 ```mermaid
 flowchart LR
-  A["Spin"] --> B{"Match?"}
+  A["Spin"] --> B{"Matching suits?"}
   B -->|No| A
-  B -->|Yes| C["One of three Nova modes"]
-  C --> D["Text or voice turn"]
-  D --> E["Prompt + up to 40 recent messages"]
-  E --> F["Model reply; optional speech/avatar"]
+  B -->|Yes| C["One Nova, three prompt modes"]
+  C --> D["Text or speech"]
+  D --> E["Recent context and model reply"]
 ```
 
-The final two-scene source is in the local `simli-partner-frontend-redesign` folder. The same face carries different prompt-conditioned responses. Histories are held during the browser page lifetime; no durable cross-session memory store was found. We could not capture a clean current-site screenshot in this environment because the development server could not bind to port 3003. The final source is not yet in this public repository, so these claims are traceable to the inspected local code rather than a reproducible checkout here.
+## 10 — Reflection and further development
 
-## Stage 10 — Critical reflection and future development
+The making changed the question. The first prototypes asked whether a user could speak to an AI; the next asked how a face and voice alter that exchange. The final interface asks **who defines its odds, responsiveness and continuity**. The machine may appear uncertain to a visitor, yet the 80% threshold is stable in the code. Nova may seem to remember, yet the context is bounded and temporary.
 
-The project translates perceived responsiveness into prompt design, uncertainty into a weighted reel, and continuity into bounded recent context. It does **not** demonstrate attachment or prove that people return. The visitor can initiate and end an encounter; the application and its providers control the prompt, probability, context window, available voice and session. Future iterations could connect the physical button, stage a deliberate interruption of context, document service data handling and evaluate audience interpretation with consent. Any third-party imagery, avatar assets, fonts or recordings require publication permission before inclusion in this public portfolio.
+We cannot infer actual attachment, dependency or return from a functioning prototype. Further work could connect the proposed physical control, stage an explicit interruption of context, and study audience interpretation with consent. It should also explain service data flows and distinguish the user's decision to continue from the platform's power to keep the character available. The encounter remains a critical question made tangible, not an intervention designed to cultivate emotional reliance.
 
-## Source trail
+## Evidence trail
 
-- Local `Research/` archive and November screenshots; Group 8 handoff report.
-- Local prototype folders named above; `simli-partner-frontend-redesign/app/SlotMachineEntry.tsx`, `app/Partner.tsx`, `app/api/partner/route.ts`, `lib/personalities.ts`, `lib/ollama.ts`, `lib/local-voice.ts` and `voice-service/worker.mjs`.
-- [Research bibliography](research/references.md). Interpretive links between theory and interface are arguments made by the group, not empirical findings of this artwork.
+- `Report and slides/critical pre1.pdf`: the early research question, five-study slide and references.
+- `Report and slides/new group8_presentation_handoff_report.docx`: 24 November account of concepts and what was then still planned.
+- `Interface /01`–`08`: original screenshots, documented individually in [Website Prototype Evolution](development/website-evolution.md).
+- `Code/digital-human/`, `Code/duix-partner/`, `Code/simli-partner/` and the final local `simli-partner-frontend-redesign/`: version-specific experiments and inspected source.
+- [Academic Research](research/academic-research.md) distinguishes literature findings from the group's interpretations.
