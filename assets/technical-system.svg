@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
+  <style>
+    .bg { fill: #ffffff; }
+    .node { fill: #ECECFF; stroke: #9370DB; stroke-width: 1.5; }
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #333333; text-anchor: middle; dominant-baseline: middle; }
+    .title { font-weight: bold; }
+    .edge { stroke: #333333; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="800" height="540" rx="8"/>
+  <rect x="270" y="16" width="280" height="50" rx="4" class="node"/>
+  <text x="410" y="31" class="title">Physical lever</text>
+  <text x="410" y="51">sends Space</text>
+  <rect x="250" y="106" width="320" height="56" rx="4" class="node"/>
+  <text x="410" y="124" class="title">Next.js / React</text>
+  <text x="410" y="144">reels and conversation</text>
+  <rect x="90" y="226" width="260" height="56" rx="4" class="node"/>
+  <text x="220" y="244" class="title">Next.js server route</text>
+  <text x="220" y="264">/api/partner</text>
+  <rect x="480" y="226" width="240" height="56" rx="4" class="node"/>
+  <text x="600" y="244" class="title">Browser speech</text>
+  <text x="600" y="264">recognition</text>
+  <rect x="20" y="346" width="240" height="56" rx="4" class="node"/>
+  <text x="140" y="364" class="title">Groq cloud inference</text>
+  <text x="140" y="384">openai/gpt-oss-20b</text>
+  <rect x="290" y="346" width="220" height="56" rx="4" class="node"/>
+  <text x="400" y="364" class="title">Kokoro</text>
+  <text x="400" y="384">local speech worker</text>
+  <rect x="290" y="460" width="220" height="56" rx="4" class="node"/>
+  <text x="400" y="478" class="title">16 kHz PCM</text>
+  <text x="400" y="498">to Simli avatar</text>
+  <line x1="410" y1="66" x2="410" y2="104" class="edge"/>
+  <line x1="340" y1="162" x2="260" y2="224" class="edge"/>
+  <line x1="480" y1="162" x2="560" y2="224" class="edge"/>
+  <line x1="620" y1="226" x2="540" y2="164" class="edge"/>
+  <line x1="170" y1="282" x2="120" y2="344" class="edge"/>
+  <line x1="180" y1="346" x2="230" y2="284" class="edge"/>
+  <line x1="290" y1="282" x2="380" y2="344" class="edge"/>
+  <line x1="400" y1="402" x2="400" y2="458" class="edge"/>
+  <path d="M510,488 L760,488 L760,134 L572,134" class="edge"/>
+</svg>
