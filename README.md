@@ -56,17 +56,7 @@ Attachment theory provides a vocabulary for expectations of closeness; **perceiv
 
 ## Technical system
 
-```mermaid
-flowchart TD
-  L["Physical lever: sends Space"] --> A["Next.js / React: reels and conversation"] --> B["Next.js server route /api/partner"]
-  B --> C["Groq cloud inference: openai/gpt-oss-20b"]
-  C --> B
-  B --> D["Kokoro local speech worker"]
-  D --> E["16 kHz PCM to Simli avatar"]
-  A --> F["Browser speech recognition"]
-  F --> A
-  E --> A
-```
+![Technical system: the physical lever sends Space to the Next.js / React app; the app sends text to a Next.js server route, which calls Groq cloud inference and the local Kokoro speech worker; speech goes as 16 kHz PCM to the Simli avatar, and browser speech recognition feeds the visitor's voice back into the app](assets/technical-system.svg)
 
 The final source is published in [`source/`](source/). Its configuration selects the Groq cloud endpoint and `openai/gpt-oss-20b` for conversational text ([what this check does and does not show](ai/model-and-configuration.md)); an Ollama branch and a Gemini Live starter remain in the code but are not used. Browser speech recognition shows interim words; Kokoro generates speech locally and Simli receives that audio to animate the face when configured. A text-only fallback exists. In the installation, a physical lever is connected to the computer as a keyboard-style input that sends the Space key, so the web app needs no lever-specific code. There is **no verified durable memory across visits** and no controlled audience study. [Architecture](documentation/system-architecture.md) · [Model configuration](ai/model-and-configuration.md) · [Voice and avatar](voice-and-avatar/integration-notes.md).
 
