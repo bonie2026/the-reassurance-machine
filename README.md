@@ -1,6 +1,6 @@
 ![Final two-screen prototype: printed slot machine and Nova's video conversation](assets/new%202.jpg)
 
-*Final prototype, shown side by side: the slot-machine entry and the Nova conversation.*
+➡️Video Showcase: https://youtu.be/hGr4XtoolB4?si=nhUYR0ssvMPeU_IR 
 
 # The Reassurance Machine
 
